@@ -66,6 +66,34 @@
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.12</version>
+                <configuration>
+                    <excludes>
+                        <exclude>hu/unideb/inf/Main.class</exclude>
+                        <exclude>hu/unideb/inf/view/**</exclude>
+                        <exclude>hu/unideb/inf/controller/**</exclude>
+                        <exclude>hu/unideb/inf/model/Position.class</exclude>
+                        <exclude>hu/unideb/inf/persistence/GameResult.class</exclude>
+                    </excludes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 </project>
