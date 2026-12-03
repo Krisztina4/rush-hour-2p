@@ -114,12 +114,10 @@ class BoardTest {
         board.addVehicle(vehicle1);
         board.addVehicle(vehicle2);
 
-        // Az "A" jármű próbál 3-at lépni jobbra, de a (2,0) pozícióban ott áll a "B"
         assertThrows(IllegalArgumentException.class, () -> {
             board.moveVehicle("A", Direction.RIGHT, 3);
         });
 
-        // Ellenőrizzük a rollbacket: az "A" jármű az eredeti (0,0) pozícióban marad
         assertEquals(new Position(0, 0), board.getVehicle("A").getPosition());
     }
 
